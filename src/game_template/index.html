@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Teste de Jogo</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0F1115; }
+  #tela { width: 100%; height: 100%; display: block; }
+  #hud { position: fixed; left: 12px; top: 12px; color: #fff; font-family: Inter, Segoe UI, sans-serif; font-size: 14px; background: rgba(15,17,21,0.7); padding: 8px 12px; border-radius: 12px; }
+  #aviso { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; font-family: Inter, Segoe UI, sans-serif; display: none; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div id="hud">Teste de Jogo — WASD para mover</div>
+<div id="aviso">Este dispositivo não suporta 3D (WebGPU nem WebGL 2).</div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.186.1/build/three.module.js", "three/webgpu": "https://unpkg.com/three@0.186.1/build/three.webgpu.js", "three/tsl": "https://unpkg.com/three@0.186.1/build/three.tsl.js" } }
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
