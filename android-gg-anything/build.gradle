@@ -1,0 +1,18 @@
+// Top-level build file — GG Anything como APK (o criador).
+// Plugin do Android Gradle: 8.5.2 (mesma versão do android-template/).
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.5.2'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
