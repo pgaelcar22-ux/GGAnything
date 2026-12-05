@@ -1,0 +1,116 @@
+# Build do GG Anything COMO APK no GitHub (o criador, não só o jogo)
+# O que isto faz: compila o núcleo Rust do GG Anything como biblioteca
+# Android (.so, com cargo-ndk) e depois compila o wrapper Android
+# (android-gg-anything/) com Gradle, e deixa o APK pronto para baixar.
+# Não precisa de PC com Android Studio em casa para gerar o APK do criador.
+#
+# Matriz 2x2 (ver README.md):
+#   criador no Windows (.exe, workflow build-windows.yml)
+#   criador como APK (ESTE workflow)
+#   jogos para Windows (.exe) e jogos para APK (gerados PELO app, depois
+#   de instalado — não por este workflow).
+#
+# Como usar:
+# 1. Suba a pasta gg-anything inteira para um repositório no GitHub.
+# 2. Vá em Actions e rode "Build GG Anything (Android APK)".
+# 3. Baixe o artefato "GGAnything-Android-APK" — dentro vem o
+#    app-debug.apk (para instalar direto no celular, depuração).
+#    Para a Play Store, use bundleRelease (gera .aab) com uma chave de
+#    assinatura — ver README.md, seção "GG Anything como APK".
+#
+# Pré-requisitos no runner: JDK 17, Android SDK + NDK, Rust + targets
+# Android. Tudo instalado aqui dentro, nada precisa estar no repositório.
+
+name: Build GG Anything (Android APK)
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'src/**'
+      - 'app/**'
+      - 'android-gg-anything/**'
+      - 'tools/sync-creator-assets.sh'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/build-android.yml'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Compilar o criador como APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # O runner ubuntu-latest JÁ vem com o Android SDK instalado
+      # (/usr/local/lib/android/sdk). A ação setup-android@v3 estava
+      # falhando aqui (sdkmanager exit code 1, "Failed to find
+      # package 'tools'"), então não usamos mais ela: só confirmamos
+      # o SDK que já existe e aceitamos as licenças.
+      - name: Usar o Android SDK do runner
+        run: |
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+          ls /usr/local/lib/android/sdk/cmdline-tools/
+          SDKMANAGER=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER=/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager; fi
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+          yes | "$SDKMANAGER" --licenses || true
+
+      - name: Instalar NDK (para o Rust / cargo-ndk)
+        run: |
+          "$SDKMANAGER" "ndk;27.0.12077973" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> "$GITHUB_ENV"
+
+      - name: Instalar Rust estável + targets Android
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Instalar cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Instalar Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Testes (lógica, sem WebView)
+        run: cargo test --no-default-features
+
+      - name: Sincronizar a interface do criador para o wrapper Android
+        run: sh tools/sync-creator-assets.sh
+
+      - name: Compilar o núcleo Rust como .so Android
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
+        run: |
+          cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 \
+            -o android-gg-anything/app/src/main/jniLibs \
+            build --release --features android --no-default-features --lib
+
+      - name: Conferir as .so geradas
+        run: find android-gg-anything/app/src/main/jniLibs -name '*.so' -print
+
+      - name: Compilar o APK do criador (debug)
+        working-directory: android-gg-anything
+        run: gradle assembleDebug --stacktrace
+
+      - name: Mostrar o APK gerado
+        run: ls -lh android-gg-anything/app/build/outputs/apk/debug/
+
+      - name: Enviar o APK do criador como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: GGAnything-Android-APK
+          path: android-gg-anything/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
