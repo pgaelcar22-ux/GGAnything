@@ -1,0 +1,12 @@
+/target
+Cargo.lock
+config.json
+sessao.enc
+*.log
+.DS_Store
+Thumbs.db
+# Gerado pelo build Android (não commitar .so nem saída do Gradle)
+/android-gg-anything/app/src/main/jniLibs/
+/android-gg-anything/app/build/
+/android-gg-anything/.gradle/
+local.properties

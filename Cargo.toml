@@ -1,0 +1,53 @@
+[package]
+name = "GGAnything"
+version = "1.0.0"
+edition = "2021"
+description = "GG Anything - Criador de Jogos em C++ + WebGPU / WebGL"
+authors = ["GG Anything"]
+license = "MIT"
+rust-version = "1.75"
+
+[[bin]]
+name = "GGAnything"
+path = "src/main.rs"
+
+[lib]
+name = "gg_anything"
+path = "src/lib.rs"
+# cdylib: a biblioteca .so carregada pelo APK do criador
+# (android-gg-anything/ via JNI). rlib: uso normal no Windows / testes.
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["desktop"]
+# "desktop" liga o WebView (wry/tao). No Windows é sempre ligado.
+# Sem ele, a lib e os testes compilam em qualquer lugar, e o binário
+# explica que precisa do WebView. Isso existe porque o WebView no
+# Linux precisa das libs de sistema GTK/WebKit2GTK.
+desktop = ["dep:wry", "dep:tao"]
+# "android": ponte JNI do criador como APK (src/jni.rs). Não puxa wry/tao:
+# o WebView no Android é o WebView do sistema, via MainActivity Java.
+android = ["dep:jni"]
+
+[dependencies]
+wry = { version = "0.48", optional = true }
+tao = { version = "0.30", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+base64 = "0.22"
+zip = "2"
+image = { version = "0.25", features = ["png", "jpeg", "ico"] }
+rand = "0.8"
+num-bigint = { version = "0.4", features = ["rand"] }
+num-traits = "0.2"
+keyring = "3"
+jni = { version = "0.21", optional = true }
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 2
+lto = false
+codegen-units = 16
