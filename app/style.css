@@ -1,0 +1,145 @@
+/* GG Anything — tema escuro premium (#0F1115), sem emoji, só ícones SVG. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0F1115;
+  --card: #1A1D24;
+  --card2: #22262F;
+  --borda: #2A2E3A;
+  --texto: #F2F3F5;
+  --muted: #9AA3B2;
+  --roxo: #7C3AED;
+  --azul: #2563EB;
+  --verde: #22C55E;
+  --vermelho: #EF4444;
+  --raio: 16px;
+}
+html, body { height: 100%; }
+body {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #1E1533 0%, var(--bg) 55%);
+  color: var(--texto);
+  min-height: 100vh;
+}
+button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; color: var(--texto); }
+.hidden { display: none !important; }
+
+/* ---------- Tela de idioma ---------- */
+.tela-idioma { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.tela-idioma .caixa { width: 100%; max-width: 520px; text-align: center; }
+.logo-grande { width: 96px; height: 96px; margin: 0 auto 16px; filter: drop-shadow(0 8px 24px rgba(124,58,237,.55)); }
+.titulo-idioma { font-size: 22px; font-weight: 700; margin-bottom: 24px; line-height: 1.4; }
+.linha-idioma {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio);
+  padding: 14px 16px; margin-bottom: 12px; color: var(--texto); text-align: left;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35); transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.linha-idioma:hover { background: var(--card2); border-color: var(--roxo); transform: translateY(-2px); }
+.linha-idioma .bandeira { width: 44px; height: 32px; border-radius: 6px; overflow: hidden; flex: none; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.linha-idioma .bandeira svg { width: 100%; height: 100%; display: block; }
+.linha-idioma .nome-idioma { font-size: 17px; font-weight: 600; flex: 1; }
+.seta-circulo {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  background: linear-gradient(135deg, var(--roxo), var(--azul));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(124,58,237,.5);
+}
+.seta-circulo svg { width: 20px; height: 20px; }
+
+/* ---------- App principal ---------- */
+.app { max-width: 860px; margin: 0 auto; padding: 28px 20px 40px; }
+.cabecalho { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.logo-topo { width: 64px; height: 64px; flex: none; filter: drop-shadow(0 6px 18px rgba(124,58,237,.5)); }
+.cabecalho h1 { font-size: 30px; font-weight: 800; letter-spacing: .3px; }
+.subtitulo { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.btn-config { margin-left: auto; background: var(--card); border: 1px solid var(--borda); color: var(--texto); border-radius: 12px; padding: 10px 14px; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.btn-config:hover { border-color: var(--roxo); }
+.btn-config svg { width: 18px; height: 18px; }
+
+.card {
+  background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio);
+  padding: 18px; margin-top: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.3);
+}
+.card label.titulo-campo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; margin-bottom: 12px; }
+.card label.titulo-campo svg { width: 20px; height: 20px; color: #A78BFA; }
+input[type="text"], textarea, select {
+  width: 100%; background: #12141A; border: 1px solid var(--borda); border-radius: 12px;
+  padding: 12px 14px; font-size: 15px; outline: none;
+}
+input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--roxo); box-shadow: 0 0 0 3px rgba(124,58,237,.25); }
+textarea { min-height: 130px; resize: vertical; }
+.contador { text-align: right; color: var(--muted); font-size: 12px; margin-top: 6px; }
+.btn-upload {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px;
+  background: var(--card2); border: 1px solid var(--borda); color: var(--texto); font-size: 15px; font-weight: 600;
+}
+.btn-upload:hover { border-color: var(--roxo); }
+.btn-upload svg { width: 20px; height: 20px; }
+.previa-icone { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, var(--roxo), var(--azul)) border-box; margin-top: 12px; }
+.aviso { display: flex; gap: 10px; align-items: center; margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: 12px; }
+.aviso svg { width: 20px; height: 20px; flex: none; }
+.aviso.ok { background: rgba(34,197,94,.12); color: #86EFAC; }
+.aviso.erro { background: rgba(239,68,68,.14); color: #FCA5A5; }
+.aviso.info { background: rgba(124,58,237,.14); color: #C4B5FD; }
+.alvos { display: flex; gap: 12px; flex-wrap: wrap; }
+.alvo { display: flex; align-items: center; gap: 8px; background: #12141A; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 14px; font-size: 15px; cursor: pointer; }
+.alvo input { accent-color: var(--roxo); width: 18px; height: 18px; }
+
+.btn-criar {
+  width: 100%; margin-top: 20px; padding: 18px; border: none; border-radius: var(--raio);
+  background: linear-gradient(135deg, var(--roxo), var(--azul)); color: #fff;
+  font-size: 20px; font-weight: 800; letter-spacing: 1px;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  box-shadow: 0 10px 30px rgba(124,58,237,.45); transition: transform .15s ease, filter .15s ease;
+  animation: brilho 2.6s ease-in-out infinite;
+}
+.btn-criar:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.1); }
+.btn-criar:disabled { opacity: .65; cursor: wait; animation: none; }
+.btn-criar svg { width: 24px; height: 24px; }
+@keyframes brilho { 0%,100% { box-shadow: 0 10px 30px rgba(124,58,237,.45); } 50% { box-shadow: 0 10px 38px rgba(37,99,235,.65); } }
+.girando { animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.progresso { margin-top: 16px; }
+.barra { height: 12px; background: #12141A; border: 1px solid var(--borda); border-radius: 999px; overflow: hidden; }
+.barra > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--roxo), var(--azul)); transition: width .4s ease; }
+.status { display: flex; gap: 8px; align-items: center; margin-top: 10px; color: var(--muted); font-size: 14px; }
+.status svg { width: 18px; height: 18px; color: #A78BFA; }
+.resultado { white-space: pre-wrap; word-break: break-word; background: #12141A; border: 1px solid var(--borda); border-radius: 12px; padding: 14px; margin-top: 14px; font-size: 14px; line-height: 1.6; }
+
+.rodape { display: flex; align-items: center; gap: 12px; margin-top: 22px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.btn-sair { margin-left: auto; background: var(--card); border: 1px solid var(--borda); color: var(--texto); border-radius: 12px; padding: 9px 13px; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.btn-sair:hover { border-color: var(--vermelho); color: #FCA5A5; }
+.btn-sair svg { width: 17px; height: 17px; }
+
+/* ---------- Popup ---------- */
+.popup-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.popup { background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio); padding: 22px; max-width: 420px; width: 100%; }
+.popup h2 { font-size: 18px; margin-bottom: 10px; }
+.popup p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+.popup .botoes { display: flex; gap: 10px; justify-content: flex-end; }
+.btn-primario { background: linear-gradient(135deg, var(--roxo), var(--azul)); color: #fff; border: none; border-radius: 12px; padding: 10px 16px; font-weight: 700; }
+.btn-secundario { background: var(--card2); color: var(--texto); border: 1px solid var(--borda); border-radius: 12px; padding: 10px 16px; }
+@media (max-width: 640px) { .cabecalho h1 { font-size: 24px; } .btn-criar { font-size: 17px; } }
+
+/* ---------- Android / toque (GG Anything como APK) ----------
+ * Mesma interface do Windows, adaptada para celular: alvos de toque
+ * de no mínimo 48px, sem hover obrigatório, sem zoom acidental.
+ * Nada aqui muda o visual no Windows. */
+@media (max-width: 768px) {
+  .app { padding: 16px 14px 32px; }
+  .cabecalho h1 { font-size: 24px; }
+  .logo-topo { width: 52px; height: 52px; }
+  .btn-config, .btn-sair, .btn-upload { min-height: 48px; padding: 12px 16px; }
+  .linha-idioma { min-height: 64px; padding: 16px; }
+  .seta-circulo { width: 44px; height: 44px; }
+  input[type="text"], textarea, select { font-size: 16px; padding: 14px; min-height: 48px; }
+  .alvo { min-height: 48px; padding: 12px 16px; }
+  .btn-criar { font-size: 18px; padding: 20px 16px; min-height: 64px; }
+  .card { padding: 16px; }
+}
+@media (pointer: coarse) {
+  .linha-idioma:hover, .btn-criar:hover:not(:disabled), .btn-config:hover, .btn-sair:hover { transform: none; }
+  button, .alvo, .linha-idioma { -webkit-tap-highlight-color: transparent; }
+}
