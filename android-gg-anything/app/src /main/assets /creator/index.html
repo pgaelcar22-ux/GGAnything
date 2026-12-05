@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GG Anything - Criador de Jogos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TELA DE IDIOMA ============ -->
+<section id="tela-idioma" class="tela-idioma">
+  <div class="caixa">
+    <svg class="logo-grande" viewBox="0 0 96 96" aria-label="GG Anything">
+      <defs><linearGradient id="gg-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs>
+      <rect x="4" y="4" width="88" height="88" rx="22" fill="#0F1115" stroke="url(#gg-grad)" stroke-width="3"/>
+      <path d="M28 38 Q22 58 30 66 Q36 70 40 62 L44 56 L52 56 L56 62 Q60 70 66 66 Q74 58 68 38 Q60 30 48 30 Q36 30 28 38 Z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+      <text x="48" y="52" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">GG</text>
+    </svg>
+    <h1 class="titulo-idioma">Choose your language<br>Escolha seu idioma<br>Elige tu idioma</h1>
+
+    <button class="linha-idioma" data-idioma="en" type="button">
+      <span class="bandeira" aria-hidden="true"><svg viewBox="0 0 44 32"><rect width="44" height="32" fill="#B22234"/><g fill="#FFFFFF"><rect y="2.5" width="44" height="2.5"/><rect y="7.5" width="44" height="2.5"/><rect y="12.5" width="44" height="2.5"/><rect y="17.5" width="44" height="2.5"/><rect y="22.5" width="44" height="2.5"/><rect y="27.5" width="44" height="2.5"/></g><rect width="18" height="17" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="3" cy="3" r="1"/><circle cx="9" cy="3" r="1"/><circle cx="15" cy="3" r="1"/><circle cx="6" cy="7" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="3" cy="11" r="1"/><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/><circle cx="6" cy="14" r="1"/><circle cx="12" cy="14" r="1"/></g></svg></span>
+      <span class="nome-idioma">English</span>
+      <span class="seta-circulo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    </button>
+
+    <button class="linha-idioma" data-idioma="pt" type="button">
+      <span class="bandeira" aria-hidden="true"><svg viewBox="0 0 44 32"><rect width="44" height="32" fill="#009739"/><polygon points="22,3 40,16 22,29 4,16" fill="#FEDF00"/><circle cx="22" cy="16" r="7" fill="#002776"/><path d="M15.5 15 Q22 18 28.5 14" stroke="#FFFFFF" stroke-width="1.4" fill="none"/></svg></span>
+      <span class="nome-idioma">Português</span>
+      <span class="seta-circulo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    </button>
+
+    <button class="linha-idioma" data-idioma="es" type="button">
+      <span class="bandeira" aria-hidden="true"><svg viewBox="0 0 44 32"><rect width="44" height="8" fill="#AA151B"/><rect y="8" width="44" height="16" fill="#F1BF00"/><rect y="24" width="44" height="8" fill="#AA151B"/><rect x="11" y="11" width="7" height="10" rx="1" fill="#AA151B" stroke="#F1BF00" stroke-width="1"/></svg></span>
+      <span class="nome-idioma">Español</span>
+      <span class="seta-circulo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ APP PRINCIPAL ============ -->
+<main id="tela-app" class="app hidden">
+  <header class="cabecalho">
+    <svg class="logo-topo" viewBox="0 0 96 96" aria-label="GG Anything">
+      <defs><linearGradient id="gg-grad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs>
+      <rect x="4" y="4" width="88" height="88" rx="22" fill="#0F1115" stroke="url(#gg-grad2)" stroke-width="3"/>
+      <path d="M28 38 Q22 58 30 66 Q36 70 40 62 L44 56 L52 56 L56 62 Q60 70 66 66 Q74 58 68 38 Q60 30 48 30 Q36 30 28 38 Z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+      <text x="48" y="52" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">GG</text>
+    </svg>
+    <div>
+      <h1>GG Anything</h1>
+      <p class="subtitulo" data-i18n="subtitle">Crie seu jogo em C++ + WebGPU, sem programar</p>
+    </div>
+    <button id="btn-config" class="btn-config" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span data-i18n="trocar_idioma">Trocar Idioma</span>
+    </button>
+  </header>
+
+  <!-- IA -->
+  <section class="card">
+    <label class="titulo-campo" for="select-ia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c2.5.5 4 2.5 4 5a5 5 0 0 1-2 4 3 3 0 0 1-3 3H9a3 3 0 0 1-3-3 5 5 0 0 1-2-4c0-2.5 1.5-4.5 4-5a4 4 0 0 1 4-4z"/><path d="M12 8v4"/><path d="M10 12h4"/></svg>
+      <span data-i18n="label_ia">Inteligência Artificial</span>
+    </label>
+    <select id="select-ia">
+      <option value="qwen">Qwen</option>
+      <option value="gemini">Gemini</option>
+      <option value="chatgpt">ChatGPT</option>
+      <option value="local">IA Local (Ollama / LM Studio / GPT4All)</option>
+    </select>
+    <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+      <button id="btn-login-ia" class="btn-upload" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
+        <span data-i18n="login_ia">Entrar com a IA</span>
+      </button>
+      <button id="btn-sair-ia" class="btn-upload" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span data-i18n="sair_ia">Sair da IA</span>
+      </button>
+    </div>
+    <p id="status-ia" class="aviso info hidden"></p>
+  </section>
+
+  <!-- Nome do jogo -->
+  <section class="card">
+    <label class="titulo-campo" for="nome-jogo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 12 22 2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+      <span data-i18n="label_nome">Nome do App / Nome do Jogo</span>
+    </label>
+    <input id="nome-jogo" type="text" data-i18n-ph="placeholder_nome" placeholder="Ex: San Andreas Mini" maxlength="80">
+  </section>
+
+  <!-- Ícone -->
+  <section class="card">
+    <label class="titulo-campo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5L6 23"/></svg>
+      <span data-i18n="label_icone">Subir ícone do App</span>
+    </label>
+    <input id="input-icone" type="file" accept=".png,.jpg,.jpeg,.ico" class="hidden">
+    <button id="btn-escolher-icone" class="btn-upload" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+      <span data-i18n="btn_escolher_icone">Escolher ícone</span>
+    </button>
+    <div><img id="previa-icone" class="previa-icone hidden" alt=""></div>
+    <p id="aviso-icone" class="aviso info hidden"></p>
+  </section>
+
+  <!-- Prompt -->
+  <section class="card">
+    <label class="titulo-campo" for="prompt-jogo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+      <span data-i18n="label_prompt">O que o jogo tem que ter?</span>
+    </label>
+    <textarea id="prompt-jogo" maxlength="5000" data-i18n-ph="placeholder_prompt" placeholder="Descreva o jogo: mundo aberto, carros, missões, gráficos 3D..."></textarea>
+    <p class="contador"><span id="contador">0</span> / 5000</p>
+  </section>
+
+  <!-- Alvos -->
+  <section class="card">
+    <label class="titulo-campo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+      <span data-i18n="label_alvos">Gerar para</span>
+    </label>
+    <div class="alvos">
+      <label class="alvo"><input type="checkbox" id="alvo-windows" checked> <span data-i18n="alvo_windows">Windows (.exe)</span></label>
+      <label class="alvo"><input type="checkbox" id="alvo-apk" checked> <span data-i18n="alvo_apk">Android (APK)</span></label>
+    </div>
+    <input id="package-id" type="text" style="margin-top:12px;" data-i18n-ph="package_id" placeholder="Package id do APK (ex: com.seuestudio.meujogo)">
+  </section>
+
+  <button id="btn-criar" class="btn-criar" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+    <span data-i18n="btn_criar">CRIAR JOGO</span>
+  </button>
+
+  <div id="progresso" class="progresso hidden">
+    <div class="barra"><div id="barra-preenchimento"></div></div>
+    <p class="status">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+      <span id="status-texto">Gerando código...</span>
+    </p>
+    <div id="resultado" class="resultado hidden"></div>
+  </div>
+
+  <footer class="rodape">
+    <span data-i18n="footer">GG Anything • Feito em Rust • Jogo em C++ + WebGPU / WebGL + WASM • Seguro</span>
+    <button id="btn-sair" class="btn-sair" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><path d="M12 2v10"/></svg>
+      <span data-i18n="sair_app">Sair do App</span>
+    </button>
+  </footer>
+</main>
+
+<!-- Popup sair -->
+<div id="popup-sair" class="popup-fundo hidden">
+  <div class="popup">
+    <h2 data-i18n="popup_sair_titulo">Sair do GG Anything?</h2>
+    <p data-i18n="popup_sair_texto">Tem certeza que quer sair? Seu login vai continuar salvo.</p>
+    <div class="botoes">
+      <button id="popup-nao" class="btn-secundario" type="button" data-i18n="popup_nao">Cancelar</button>
+      <button id="popup-sim" class="btn-primario" type="button" data-i18n="popup_sim">Sim, sair</button>
+    </div>
+  </div>
+</div>
+
+<script src="criador.js"></script>
+</body>
+</html>
