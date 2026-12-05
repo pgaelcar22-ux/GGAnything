@@ -1,0 +1,46 @@
+name: Fix folder names (remove trailing spaces)
+
+# Corrige sozinho as pastas com espaço no final, ex: "src " -> "src".
+# O Windows não aceita pasta terminando com espaço, por isso o build
+# falhava com: invalid path 'android-gg-anything/app/src /.gitkeep'
+# O Linux aceita, então este workflow roda no Ubuntu, renomeia tudo
+# e salva de volta no repositório. Não precisa reenviar nada.
+#
+# Como usar:
+# 1. Suba este arquivo em .github/workflows/fix-spaces.yml
+# 2. Vá em Actions > "Fix folder names" > Run workflow > Run workflow
+# 3. Espere ficar verde (1 minuto). Depois rode os dois builds de novo.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fix-spaces:
+    name: Tirar espaço do final das pastas
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Renomear pastas com espaço no final
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          find . -depth -name "* " -not -path "./.git/*" -print0 | while IFS= read -r -d '' old; do
+            dir=$(dirname "$old")
+            base=$(basename "$old")
+            newbase=$(printf '%s' "$base" | sed 's/ *$//')
+            new="$dir/$newbase"
+            echo "Renomeando: $old -> $new"
+            git mv "$old" "$new"
+          done
+          git status --short
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada para corrigir."
+          else
+            git commit -m "Fix: remove trailing spaces from folder names"
+            git push
+          fi
