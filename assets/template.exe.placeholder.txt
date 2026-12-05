@@ -1,0 +1,5 @@
+PLACEHOLDER DOCUMENTADO
+
+Este arquivo NAO e um executavel Windows real.
+O template.exe precisa ser gerado uma vez no Windows (ver assets/README.md).
+O GG Anything procura assets/template.exe e, se nao existir, avisa exatamente o que falta.

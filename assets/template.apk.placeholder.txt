@@ -1,0 +1,5 @@
+PLACEHOLDER DOCUMENTADO
+
+Este arquivo NAO e um APK Android real.
+O template.apk precisa ser gerado uma vez no PC com o Android SDK (ver assets/README.md e src/android.rs).
+O GG Anything procura assets/template.apk e, se nao existir, avisa exatamente o que falta.
